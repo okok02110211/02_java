@@ -9,7 +9,7 @@ public class Application3 {
         /* 원본 배열 */
         int[] origin = {1, 2, 3, 4, 5};
 
-        /* 1. for문 */
+        /* for문 */
         int[] copy1 = new int[10];
         for(int i = 0; i < origin.length; i++) {
             copy1[i] = origin[i];
