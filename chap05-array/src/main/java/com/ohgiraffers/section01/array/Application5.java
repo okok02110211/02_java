@@ -1,6 +1,6 @@
 package com.ohgiraffers.section01.array;
 
-public class Applicaiton5 {
+public class Application5 {
     public static void main(String[] args) {
 
         /* 랜덤한 카드를 한 장 뽑아서 출력해보자 */
