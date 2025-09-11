@@ -29,5 +29,28 @@ public class Application {
         ((Rabbit)a1).jump();
         ((Tiger)a2).bite();
 
+        /* 타입 형변환을 잘못하는 경우 java.lang.ClassCastException 발생 */
+//        ((Tiger)a1).bite();
+
+        /* 레퍼런스 변수가 참조하는 실제 인스턴스가 원하는 타입과 맞는지 비교하는 instanceof 연산자 */
+        System.out.println("a1이 Rabbit인지 확인 : " + (a1 instanceof Rabbit));
+        System.out.println("a1이 Tiger인지 확인 : " + (a1 instanceof Tiger));
+        System.out.println("a2이 Rabbit인지 확인 : " + (a2 instanceof Rabbit));
+        System.out.println("a2이 Tiger인지 확인 : " + (a2 instanceof Tiger));
+        /* 상속 받은 타입도 모두 가지고 있으므로 true */
+        System.out.println("a1이 Animal인지 확인 : " + (a1 instanceof Animal));
+        System.out.println("a1이 Object인지 확인 : " + (a1 instanceof Object));
+        System.out.println("a2이 Animal인지 확인 : " + (a2 instanceof Animal));
+        System.out.println("a2이 Object인지 확인 : " + (a2 instanceof Object));
+
+        /* 해당 타입이 맞는 경우에만 클래스 형변환을 수행하도록 안전하게 코드 작성 */
+        if(a1 instanceof Rabbit) ((Rabbit)a1).jump();
+        if(a2 instanceof Tiger) ((Tiger)a2).bite();
+
+        /* up casting : 상위 타입으로 변환      (묵시적, 자동 형변환)
+        *  down casting : 하위 타입으로 변환    (명시적, 강제 형변환)
+        * */
+        Animal animal = (Animal) new Rabbit();  // Rabbit -> Animal up casting (자동 형변환)
+        Rabbit rabbit = (Rabbit) animal;        // Animal -> Rabbit down casting (강제 형변환)
     }
 }
