@@ -25,5 +25,14 @@ public class Application {
         fireCar.sprayWater();
 
 //        car.sprayWater();   -> 부모는 자식의 멤버에 접근해서 사용할 수 없다.
+
+        /* RacingCar 인스턴스 테스트 */
+        RacingCar racingCar = new RacingCar();
+        racingCar.soundHorn();
+        racingCar.run();
+        racingCar.soundHorn();
+        racingCar.stop();
+        racingCar.soundHorn();
+//        racingCar.sprayWater();
     }
 }
