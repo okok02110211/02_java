@@ -18,5 +18,20 @@ public class Application {
         System.out.println(b1);
         System.out.println(b2);
         System.out.println(b3);
+
+        Book b4 = new Book(4, "혼공자", "저자", 30000);
+        Book b5 = new Book(4, "혼공자", "저자", 30000);
+
+        /* 동일 객체 : 주소가 동일한 인스턴스
+        *  동등 객체 : 주소가 다르더라도 필드 값이 동일한 인스턴스
+        * Object의 hashCode, equals는 동일 객체 판단
+        * Book의 hashCode, equals는 동등 객체 판단을 위해 재작성
+        * */
+        System.out.println(b4.hashCode());
+        System.out.println(b5.hashCode());
+
+        System.out.println(b4 == b5);
+        System.out.println(b4.equals(b5));
+
     }
 }
