@@ -13,4 +13,17 @@ public interface InterProduct {
     * 묵시적으로 public abstract의 의미를 가진다. */
     public abstract void nonStaticMethod();
     void abstMethod();
+
+    /* static 메소드는 작성 가능하다. (jdk 1.8 버전 추가) */
+    public static void staticMethod() {
+        System.out.println("InterProduct 인터페이스의 staticMethod");
+    }
+
+    /* default 키워드를 사용하면 non static 메소드도 작성 가능하다. (jdk 1.8 버전 추가)
+    * default 메소드는 완성 되어 있으므로 오버라이딩 강제화 되지 않는다.
+    * */
+    public default void defaultMethod() {
+        System.out.println("InterProduct 인터페이스의 defaultMethod");
+    }
+
 }
