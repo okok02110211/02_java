@@ -18,5 +18,11 @@ public class Application3 {
         System.out.println("일 변경 = " + localDateTime3);
         System.out.println("일 변경 = " + localDateTime4);
         System.out.println("년 변경 = " + localDateTime5);
+
+        /* time 패키지의 기능들은 "불변"의 특징을 가지므로 시간, 날짜를 변경할 경우
+        * 새로운 인스턴스가 생성 되어 반환 된다. */
+        System.out.println(localDateTime == localDateTime1);
+        System.out.println(localDateTime1 == localDateTime2);
+
     }
 }
