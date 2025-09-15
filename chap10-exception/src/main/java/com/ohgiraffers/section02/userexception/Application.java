@@ -32,7 +32,7 @@ public class Application {
             e.printStackTrace();
         } catch (Exception e) {
             System.out.println(e.getMessage());
-        } 
+        }
         System.out.println("프로그램을 종료합니다.");
     }
 }
