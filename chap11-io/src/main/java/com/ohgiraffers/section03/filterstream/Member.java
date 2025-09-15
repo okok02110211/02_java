@@ -7,7 +7,8 @@ import java.io.Serializable;
 public class Member implements Serializable {
     private String id;
     private String pwd;
-    private int age;
+    /* 직렬화에서 해당 필드를 제외하겠다는 의미의 키워드 */
+    private transient int age;
     private char gender;
 
     public Member(String id, String pwd, int age, char gender) {
