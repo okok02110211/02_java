@@ -1,0 +1,5 @@
+package com.ohgiraffers.section02.extend;
+
+/* 파충류를 상속하는 뱀 */
+public class Snake extends Reptile {
+}
