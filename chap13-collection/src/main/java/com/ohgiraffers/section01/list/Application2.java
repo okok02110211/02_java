@@ -1,9 +1,11 @@
 package com.ohgiraffers.section01.list;
 
+import com.ohgiraffers.section01.list.comparator.AscendingPrice;
 import com.ohgiraffers.section01.list.dto.BookDTO;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 public class Application2 {
@@ -21,8 +23,32 @@ public class Application2 {
             System.out.println(book);
         }
 
+        /* implements Comparable 을 통해 compareTo 메소드(정렬 기준 반환)가 구현 되어 있어야만
+        * 사용 가능한데 구현 되지 않았을 경우 사용 불가능하다. */
         Collections.sort(bookList);
         System.out.println("===== 제목 오름차순 정렬 후 =====");
+        for(BookDTO book : bookList) {
+            System.out.println(book);
+        }
+
+        /* Comparator 인터페이스를 구현한 정렬 기준을 사용해서 정렬 */
+        Collections.sort(bookList, new AscendingPrice());
+        bookList.sort(new AscendingPrice());
+        System.out.println("===== 가격 오름차순 정렬 후 =====");
+        for(BookDTO book : bookList) {
+            System.out.println(book);
+        }
+
+        /* 정렬 기준이 계속 사용 되는 경우는 별도의 클래스를 만들어서 재사용할 수 있지만
+        * 한 번만 사용하는 경우 더 간편하게 익명 클래스(Anonymous Class)를 활용할 수도 있다. */
+        bookList.sort(new Comparator<BookDTO>() {
+            @Override
+            public int compare(BookDTO o1, BookDTO o2) {
+                /* 가격 내림차순 정렬 */
+                return o2.getPrice() - o1.getPrice();
+            }
+        });
+        System.out.println("===== 가격 내림차순 정렬 후 =====");
         for(BookDTO book : bookList) {
             System.out.println(book);
         }
