@@ -1,5 +1,6 @@
 package com.ohgiraffers.section03.map;
 
+import java.io.*;
 import java.util.Properties;
 
 public class Application2 {
@@ -13,5 +14,31 @@ public class Application2 {
         properties.setProperty("password", "student");
 
         System.out.println(properties);
+
+        try {
+            properties.store(new FileOutputStream("driver.dat"), "jdbc driver");
+            properties.store(new FileWriter("driver.txt"), "jdbc driver");
+            properties.storeToXML(new FileOutputStream("driver.xml"), "jdbc driver");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        Properties properties2 = new Properties();
+
+        try {
+//            properties2.load(new FileInputStream("driver.dat"));
+//            properties2.load(new FileReader("driver.txt"));
+            properties2.loadFromXML(new FileInputStream("driver.xml"));
+            /* Properties의 모든 키 값 목록을 대상 스트림으로 내보내기 한다. */
+            properties2.list(System.out);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        System.out.println(properties2.getProperty("driver"));
+        System.out.println(properties2.getProperty("url"));
+        System.out.println(properties2.getProperty("user"));
+        System.out.println(properties2.getProperty("password"));
+        
     }
 }
