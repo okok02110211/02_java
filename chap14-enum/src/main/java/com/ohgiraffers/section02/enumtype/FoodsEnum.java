@@ -17,6 +17,7 @@ public enum FoodsEnum {
 
     public void printVar() {
         System.out.println("var : " + var);
+        System.out.println("value : " + value);
     }
 
     @Override
