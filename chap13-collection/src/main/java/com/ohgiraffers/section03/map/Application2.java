@@ -39,6 +39,6 @@ public class Application2 {
         System.out.println(properties2.getProperty("url"));
         System.out.println(properties2.getProperty("user"));
         System.out.println(properties2.getProperty("password"));
-        
+
     }
 }
